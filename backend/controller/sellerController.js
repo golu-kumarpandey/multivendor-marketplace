@@ -133,10 +133,39 @@ const profile_image_upload = asyncHandler(async (req, res, next) => {
   });
 });
 
+const profile_info_add = asyncHandler(async (req, res, next) => {
+  const { division, district, shopName, sub_district } = req.body;
+  const sellerId = req.id;
+
+  const seller = await Seller.findByPk(sellerId, {
+    attributes: { exclude: ["password"] },
+  });
+
+  if (!seller) {
+    return next(new AppError("Seller not found", 404));
+  }
+
+  await seller.update({
+    shopInfo: {
+      shopName: shopName ? String(shopName).trim() : "",
+      division: division ? String(division).trim() : "",
+      district: district ? String(district).trim() : "",
+      sub_district: sub_district ? String(sub_district).trim() : "",
+    },
+  });
+
+  return res.status(201).json({
+    status: true,
+    message: "Profile info added successfully",
+    userInfo: seller,
+  });
+});
+
 module.exports = {
   createSeller,
   getSeller,
   loginSeller,
   logoutSeller,
   profile_image_upload,
+  profile_info_add,
 };

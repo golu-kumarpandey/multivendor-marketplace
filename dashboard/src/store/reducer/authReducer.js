@@ -114,6 +114,22 @@ export const profile_image_upload = createAsyncThunk(
   },
 );
 
+export const profile_info_add = createAsyncThunk(
+  "auth/profile_info_add",
+  async (info, { rejectWithValue }) => {
+    try {
+      const { data } = await api.post("/profile-info-add", info);
+      return data;
+    } catch (err) {
+      return rejectWithValue(
+        err.response?.data?.errorMessage ||
+          err.response?.data?.message ||
+          "Profile info update failed",
+      );
+    }
+  },
+);
+
 const authRducer = createSlice({
   name: "auth",
   initialState: {
@@ -240,6 +256,19 @@ const authRducer = createSlice({
         state.successMessage = action.payload.message;
       })
       .addCase(profile_image_upload.rejected, (state, action) => {
+        state.errorMessage = action.payload;
+      })
+
+      // profile info add (do not toggle global auth loading — Protected returns null while loading)
+      .addCase(profile_info_add.pending, (state) => {
+        state.errorMessage = "";
+        state.successMessage = "";
+      })
+      .addCase(profile_info_add.fulfilled, (state, action) => {
+        state.userInfo = action.payload.userInfo;
+        state.successMessage = action.payload.message;
+      })
+      .addCase(profile_info_add.rejected, (state, action) => {
         state.errorMessage = action.payload;
       });
   },

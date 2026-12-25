@@ -4,6 +4,7 @@ import Lable from "../../components/Lable";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Circles } from "react-loader-spinner";
+import { BeatLoader } from "react-spinners";
 import { toast } from "react-hot-toast";
 import Button from "../../components/Button";
 import SearchInput from "../../components/SearchInput";
@@ -11,6 +12,7 @@ import Heading from "../../components/Heading";
 import {
   clearMessage,
   profile_image_upload,
+  profile_info_add,
 } from "../../store/reducer/authReducer";
 
 function SellerProfile() {
@@ -20,6 +22,38 @@ function SellerProfile() {
   );
   const [selectImage, setSelectImage] = useState("");
   const [uploading, setUploading] = useState(false);
+  const [savingShop, setSavingShop] = useState(false);
+  const [state, setState] = useState({
+    division: "",
+    district: "",
+    shopName: "",
+    sub_district: "",
+  });
+
+  const inputHandle = (e) => {
+    setState((prev) => ({
+      ...prev,
+      [e.target.name]: e.target.value,
+    }));
+  };
+
+  const add = async (e) => {
+    e.preventDefault();
+    setSavingShop(true);
+    try {
+      await dispatch(profile_info_add(state)).unwrap();
+      setState({
+        division: "",
+        district: "",
+        shopName: "",
+        sub_district: "",
+      });
+    } catch {
+      // Error toast is handled by errorMessage in useEffect
+    } finally {
+      setSavingShop(false);
+    }
+  };
 
   useEffect(() => {
     if (errorMessage) {
@@ -150,7 +184,10 @@ function SellerProfile() {
           </div>
         </div>
         {!userInfo?.shopInfo ? (
-          <form className="space-y-2 bg-slate-800 rounded-sm py-2 px-3">
+          <form
+            onSubmit={add}
+            className="space-y-2 bg-slate-800 rounded-sm py-2 px-3"
+          >
             <div className="flex flex-col gap-1">
               <Lable htmlFor={"shopName"}>Shop Name</Lable>
               <SearchInput
@@ -158,6 +195,8 @@ function SellerProfile() {
                 placeholder="Shop Name"
                 id="shopName"
                 name="shopName"
+                value={state.shopName}
+                onChange={inputHandle}
               />
             </div>
 
@@ -168,6 +207,8 @@ function SellerProfile() {
                 placeholder="Division"
                 id="division"
                 name="division"
+                value={state.division}
+                onChange={inputHandle}
               />
             </div>
 
@@ -178,6 +219,8 @@ function SellerProfile() {
                 placeholder="District"
                 id="district"
                 name="district"
+                value={state.district}
+                onChange={inputHandle}
               />
             </div>
 
@@ -188,9 +231,13 @@ function SellerProfile() {
                 placeholder="Sub District"
                 id="sub_district"
                 name="sub_district"
+                value={state.sub_district}
+                onChange={inputHandle}
               />
             </div>
-            <Button>Save</Button>
+            <Button type="submit" disabled={savingShop}>
+              {savingShop ? <BeatLoader color="#fff" size={8} /> : "Save"}
+            </Button>
           </form>
         ) : (
           <div className="bg-slate-800 py-2 px-3 rounded-sm text-sm space-y-1">
