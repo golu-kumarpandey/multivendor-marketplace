@@ -225,7 +225,9 @@ const authRducer = createSlice({
       // seller info
 
       .addCase(getUserInfo.pending, (state) => {
-        state.loading = true;
+        if (!state.userInfo) {
+          state.loading = true;
+        }
         state.errorMessage = "";
       })
       .addCase(getUserInfo.fulfilled, (state, action) => {
