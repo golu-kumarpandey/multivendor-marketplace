@@ -113,46 +113,33 @@ export default function AccountPending() {
       aria-labelledby="account-pending-heading"
       className="w-full px-2 pb-2"
     >
-      <div className="w-full flex flex-col bg-white rounded-xl border border-slate-200/90 shadow-[0_20px_50px_-12px_rgba(37,99,235,0.14),0_4px_16px_-4px_rgba(15,23,42,0.06)] overflow-y-auto">
-        {/* Top Gradient Banner */}
-        <div className="relative overflow-hidden bg-linear-to-br from-[#1D4ED8] via-[#2563EB] to-[#7B7FE8] px-5 py-3.5 sm:px-6 sm:py-4 text-white shrink-0">
-          <div
-            className="pointer-events-none absolute -top-16 -right-12 h-56 w-56 rounded-full bg-white/15 blur-3xl"
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute -bottom-20 left-1/3 h-48 w-48 rounded-full bg-[#C7C9F5]/20 blur-2xl"
-            aria-hidden="true"
-          />
-
-          <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      <div className="w-full flex flex-col bg-white rounded-sm border border-slate-200 shadow-sm overflow-y-auto">
+        {/* Top Banner */}
+        <div className="bg-blue-600 px-5 py-4 sm:px-6 text-white shrink-0">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div className="flex-1 min-w-0">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#FEF3C7] px-3 py-1 text-xs font-semibold tracking-wider text-amber-950 uppercase ring-1 ring-[#F59E0B]/35 shadow-xs">
-                  <span className="relative flex h-2 w-2" aria-hidden="true">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F59E0B] opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F59E0B]" />
-                  </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-sm bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-900 uppercase">
                   <FaClock
-                    className="w-3.5 h-3.5 text-[#D97706] shrink-0"
+                    className="w-3 h-3 text-amber-600 shrink-0"
                     aria-hidden="true"
                   />
-                  VERIFICATION PENDING
+                  Verification Pending
                 </span>
 
-                <span className="inline-flex items-center rounded-full bg-white/15 backdrop-blur-xs px-2.5 py-1 text-xs font-medium text-blue-50 ring-1 ring-white/25">
+                <span className="inline-flex items-center rounded-sm bg-white/15 px-2 py-0.5 text-xs font-medium text-blue-50">
                   Est. 12–24 hrs
                 </span>
               </div>
 
               <h1
                 id="account-pending-heading"
-                className="mt-2 text-lg sm:text-xl font-bold tracking-tight text-white leading-tight drop-shadow-xs"
+                className="mt-2 text-xl font-semibold text-white leading-tight"
               >
                 Your Seller Account Is Under Review
               </h1>
 
-              <p className="mt-1 text-xs text-blue-50/90 leading-relaxed max-w-2xl">
+              <p className="mt-1 text-sm text-blue-50 leading-relaxed max-w-2xl">
                 Thanks for joining our marketplace! Our admin team is reviewing
                 your store details and will activate your dashboard shortly.
               </p>
@@ -377,7 +364,7 @@ export default function AccountPending() {
             {/* Contextual Step Detail Strip */}
             <div
               role="tabpanel"
-              className={`mt-2 rounded-lg border px-3 py-2 text-xs text-slate-700 transition-colors duration-200 ${
+              className={`mt-2 rounded-sm border px-3 py-2 text-sm text-slate-700 transition-colors duration-200 ${
                 activeStepInfo.status === "completed"
                   ? "border-blue-200/80 bg-blue-50/50"
                   : activeStepInfo.status === "active"
@@ -401,9 +388,9 @@ export default function AccountPending() {
           </div>
 
           {/* Live "While you wait" Readiness Checklist (synced from Redux userInfo) */}
-          <div className="rounded-lg border border-slate-200 bg-linear-to-b from-slate-50/90 to-white p-3">
+          <div className="rounded-sm border border-slate-200 bg-slate-50 p-3">
             <div className="flex items-center justify-between gap-3">
-              <h2 className="text-xs font-semibold text-[#1E1E2F]">
+              <h2 className="text-sm font-semibold text-slate-800">
                 While you wait
               </h2>
               <div className="flex items-center gap-2">
@@ -412,7 +399,7 @@ export default function AccountPending() {
                 </span>
                 <div className="h-1.5 w-16 overflow-hidden rounded-full bg-slate-200">
                   <div
-                    className="h-full rounded-full bg-linear-to-r from-[#2563EB] to-[#7B7FE8] transition-all duration-300"
+                    className="h-full rounded-full bg-blue-600 transition-all duration-300"
                     style={{ width: `${progressPercent}%` }}
                   />
                 </div>
@@ -424,7 +411,7 @@ export default function AccountPending() {
                 <Link
                   key={task.id}
                   to="../seller-profile"
-                  className="w-full text-left flex items-center gap-2.5 rounded-lg border border-slate-200/80 bg-white px-3 py-2 text-xs text-slate-600 transition-all duration-150 hover:border-blue-200 hover:bg-blue-50/30"
+                  className="w-full text-left flex items-center gap-2.5 rounded-sm border border-slate-200 bg-white px-3 py-2 text-sm text-slate-600 transition-colors hover:border-blue-300 hover:bg-blue-50/40"
                 >
                   <span
                     className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
@@ -460,23 +447,17 @@ export default function AccountPending() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <Link
                 to="../seller-profile"
-                className="group inline-flex items-center justify-center gap-2 rounded-lg bg-linear-to-r from-[#2563EB] to-[#4F46E5] px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition-all duration-200 hover:from-[#1D4ED8] hover:to-[#4338CA] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                className="inline-flex items-center justify-center gap-2 rounded-sm bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
               >
-                <FaEdit
-                  className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:scale-110"
-                  aria-hidden="true"
-                />
+                <FaEdit className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 Complete Your Profile
               </Link>
 
               <Link
                 to="../chat-support"
-                className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#1E293B] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:bg-slate-900 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E293B]"
+                className="inline-flex items-center justify-center gap-2 rounded-sm bg-slate-800 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-900"
               >
-                <FaHeadset
-                  className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:scale-110"
-                  aria-hidden="true"
-                />
+                <FaHeadset className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 Contact Support
               </Link>
             </div>
@@ -485,7 +466,7 @@ export default function AccountPending() {
               type="button"
               onClick={handleRefreshStatus}
               disabled={isRefreshing}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-[#1E1E2F] cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-1.5 rounded-sm border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 cursor-pointer disabled:opacity-60"
             >
               <FaSyncAlt
                 className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-500 ${
