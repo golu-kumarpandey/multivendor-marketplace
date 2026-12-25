@@ -40,6 +40,8 @@ const createSeller = asyncHandler(async (req, res) => {
     password,
     isAgree: Boolean(isAgree ?? agree),
     role: "seller",
+    status: "pending",
+    payment: "inactive",
     image: image || "",
     shopInfo,
   });

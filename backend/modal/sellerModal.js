@@ -56,7 +56,7 @@ const Seller = db.define(
     },
     payment: {
       type: DataTypes.ENUM("active", "inactive"),
-      defaultValue: "active",
+      defaultValue: "inactive",
     },
     method: {
       type: DataTypes.STRING,
