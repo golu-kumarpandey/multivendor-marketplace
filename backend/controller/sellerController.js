@@ -1,5 +1,6 @@
 const Seller = require("../modal/sellerModal");
 const asyncHandler = require("express-async-handler");
+const { Op } = require("sequelize");
 const { formidable } = require("formidable");
 const cloudinary = require("cloudinary").v2;
 const successResponse = require("../utils/response");
@@ -163,6 +164,37 @@ const profile_info_add = asyncHandler(async (req, res, next) => {
   });
 });
 
+const request_seller_get = asyncHandler(async (req, res) => {
+  const { page, searchValue, perPage } = req.query;
+
+  const parsedPage = Math.max(parseInt(page, 10) || 1, 1);
+  const parsedPerPage = Math.max(parseInt(perPage, 10) || 5, 1);
+  const skipPage = parsedPerPage * (parsedPage - 1);
+
+  const where = { status: "pending" };
+  if (searchValue && String(searchValue).trim()) {
+    const query = `%${String(searchValue).trim()}%`;
+    where[Op.or] = [
+      { name: { [Op.like]: query } },
+      { email: { [Op.like]: query } },
+    ];
+  }
+
+  const { count, rows } = await Seller.findAndCountAll({
+    attributes: { exclude: ["password"] },
+    where,
+    limit: parsedPerPage,
+    offset: skipPage,
+    order: [["created_at", "DESC"]],
+  });
+
+  return res.status(200).json({
+    status: true,
+    sellers: rows,
+    totalSeller: count,
+  });
+});
+
 module.exports = {
   createSeller,
   getSeller,
@@ -170,4 +202,5 @@ module.exports = {
   logoutSeller,
   profile_image_upload,
   profile_info_add,
+  request_seller_get,
 };
