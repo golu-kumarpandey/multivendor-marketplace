@@ -98,11 +98,11 @@ export default function AccountPending() {
   return (
     <section
       aria-labelledby="account-pending-heading"
-      className="w-full px-2 pb-2 flex-1 flex flex-col min-h-0"
+      className="w-full px-2 pb-2"
     >
-      <div className="w-full flex-1 flex flex-col justify-between bg-white rounded-xl border border-slate-200/90 shadow-[0_20px_50px_-12px_rgba(37,99,235,0.14),0_4px_16px_-4px_rgba(15,23,42,0.06)] overflow-hidden">
+      <div className="w-full flex flex-col bg-white rounded-xl border border-slate-200/90 shadow-[0_20px_50px_-12px_rgba(37,99,235,0.14),0_4px_16px_-4px_rgba(15,23,42,0.06)] overflow-y-auto">
         {/* Top Gradient Banner */}
-        <div className="relative overflow-hidden bg-linear-to-br from-[#1D4ED8] via-[#2563EB] to-[#7B7FE8] px-5 py-4 sm:px-7 sm:py-5 text-white shrink-0">
+        <div className="relative overflow-hidden bg-linear-to-br from-[#1D4ED8] via-[#2563EB] to-[#7B7FE8] px-5 py-3.5 sm:px-6 sm:py-4 text-white shrink-0">
           <div
             className="pointer-events-none absolute -top-16 -right-12 h-56 w-56 rounded-full bg-white/15 blur-3xl"
             aria-hidden="true"
@@ -134,12 +134,12 @@ export default function AccountPending() {
 
               <h1
                 id="account-pending-heading"
-                className="mt-2.5 text-xl sm:text-2xl font-bold tracking-tight text-white leading-tight drop-shadow-xs"
+                className="mt-2 text-lg sm:text-xl font-bold tracking-tight text-white leading-tight drop-shadow-xs"
               >
                 Your Seller Account Is Under Review
               </h1>
 
-              <p className="mt-1.5 text-xs sm:text-sm text-blue-50/90 leading-relaxed max-w-2xl">
+              <p className="mt-1 text-xs text-blue-50/90 leading-relaxed max-w-2xl">
                 Thanks for joining our marketplace! Our admin team is reviewing
                 your store details and will activate your dashboard shortly.
               </p>
@@ -151,7 +151,7 @@ export default function AccountPending() {
               aria-hidden="true"
             >
               <svg
-                className="w-28 h-24 sm:w-32 sm:h-28 drop-shadow-md transition-transform duration-300 group-hover:-translate-y-1"
+                className="w-24 h-20 sm:w-28 sm:h-24 drop-shadow-md transition-transform duration-300 group-hover:-translate-y-1"
                 viewBox="0 0 160 140"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
@@ -269,10 +269,10 @@ export default function AccountPending() {
         </div>
 
         {/* Clean White Body Section */}
-        <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3.5 bg-white">
+        <div className="p-3.5 sm:p-4 flex flex-col gap-3 bg-white">
           {/* Interactive 3-Step Verification Progress Tracker */}
           <div aria-label="Verification progress">
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center justify-between mb-1.5">
               <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                 Verification Timeline
               </h2>
@@ -306,7 +306,7 @@ export default function AccountPending() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setSelectedStep(step.id)}
-                    className={`text-left relative flex items-start sm:flex-col sm:items-center sm:text-center gap-3 sm:gap-2 rounded-lg border p-3 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB] ${
+                    className={`text-left relative flex items-start sm:flex-col sm:items-center sm:text-center gap-2.5 sm:gap-1.5 rounded-lg border p-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB] ${
                       isCompleted
                         ? "border-blue-100 bg-linear-to-b from-blue-50/70 to-white"
                         : isActive
@@ -364,7 +364,7 @@ export default function AccountPending() {
             {/* Contextual Step Detail Strip */}
             <div
               role="tabpanel"
-              className={`mt-3 rounded-lg border px-4 py-3 text-xs sm:text-sm text-slate-700 transition-colors duration-200 ${
+              className={`mt-2 rounded-lg border px-3 py-2 text-xs text-slate-700 transition-colors duration-200 ${
                 activeStepInfo.status === "completed"
                   ? "border-blue-200/80 bg-blue-50/50"
                   : activeStepInfo.status === "active"
@@ -388,9 +388,9 @@ export default function AccountPending() {
           </div>
 
           {/* Live "While you wait" Readiness Checklist (synced from Redux userInfo) */}
-          <div className="rounded-lg border border-slate-200 bg-linear-to-b from-slate-50/90 to-white p-3.5 sm:p-4">
+          <div className="rounded-lg border border-slate-200 bg-linear-to-b from-slate-50/90 to-white p-3">
             <div className="flex items-center justify-between gap-3">
-              <h2 className="text-sm font-semibold text-[#1E1E2F]">
+              <h2 className="text-xs font-semibold text-[#1E1E2F]">
                 While you wait
               </h2>
               <div className="flex items-center gap-2">
@@ -406,12 +406,12 @@ export default function AccountPending() {
               </div>
             </div>
 
-            <div className="mt-3 space-y-2.5">
+            <div className="mt-2 space-y-1.5">
               {prepTasks.map((task) => (
                 <Link
                   key={task.id}
                   to="../seller-profile"
-                  className="w-full text-left flex items-start gap-3 rounded-lg border border-slate-200/80 bg-white px-3.5 py-2.5 text-sm text-slate-600 transition-all duration-150 hover:border-blue-200 hover:bg-blue-50/30"
+                  className="w-full text-left flex items-center gap-2.5 rounded-lg border border-slate-200/80 bg-white px-3 py-2 text-xs text-slate-600 transition-all duration-150 hover:border-blue-200 hover:bg-blue-50/30"
                 >
                   <span
                     className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
