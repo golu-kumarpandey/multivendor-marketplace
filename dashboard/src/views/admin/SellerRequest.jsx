@@ -1,13 +1,28 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import SearchInput from "../../components/SearchInput";
 import Pagination from "../../components/Pagination";
 import { FaEye } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import { get_seller_request } from "../../store/reducer/sellerReducer";
 
 const SellerRequest = () => {
+  const dispatch = useDispatch();
+  const { sellers, totalSeller } = useSelector((state) => state.seller);
+
   const [perPageItem, setPerPageItem] = useState(5);
   const [searchValue, setSearchValue] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    dispatch(
+      get_seller_request({
+        perPage: parseInt(perPageItem, 10),
+        page: parseInt(currentPage, 10),
+        searchValue,
+      }),
+    );
+  }, [dispatch, perPageItem, searchValue, currentPage]);
 
   return (
     <div className="py-2 px-3">
@@ -18,14 +33,21 @@ const SellerRequest = () => {
         <div className="flex justify-between items-center">
           <select
             className="py-1 px-2  outline rounded-sm bg-white"
-            onChange={(e) => setPerPageItem(parseInt(e.target.value))}
+            value={perPageItem}
+            onChange={(e) => {
+              setPerPageItem(parseInt(e.target.value, 10));
+              setCurrentPage(1);
+            }}
           >
             <option value="5">5</option>
             <option value="10">10</option>
             <option value="15">15</option>
           </select>
           <SearchInput
-            onChange={(e) => setSearchValue(e.target.value)}
+            onChange={(e) => {
+              setSearchValue(e.target.value);
+              setCurrentPage(1);
+            }}
             value={searchValue}
           />
         </div>
@@ -58,38 +80,52 @@ const SellerRequest = () => {
             </thead>
 
             <tbody>
-              {[1, 2, 3, 4, 5].map((e) => {
-                return (
+              {sellers.length > 0 ? (
+                sellers.map((s, i) => (
                   <tr
-                    className="  border-b border-slate-700 text-white "
-                    key={e}
+                    className="border-b border-slate-700 text-white"
+                    key={s.id || i}
                   >
-                    <td className="py-1 px-2 ">#{e}</td>
-                    <td className="py-1 px-2 ">kazi arayn</td>
-
-                    <td className="py-1 px-2 ">aryan@gmail.com</td>
-                    <td className="py-1 px-2 ">inActive</td>
-                    <td className="py-1 px-2 ">pending</td>
-                    <td className="py-1 px-2 text-center">
-                      <Link className="p-2 rounded-sm">
-                        <FaEye />
+                    <td className="py-1.5 px-2">
+                      {(currentPage - 1) * perPageItem + i + 1}
+                    </td>
+                    <td className="py-1.5 px-2">{s.name}</td>
+                    <td className="py-1.5 px-2">{s.email}</td>
+                    <td className="py-1.5 px-2 capitalize">{s.payment}</td>
+                    <td className="py-1.5 px-2 capitalize">{s.status}</td>
+                    <td className="py-1.5 px-2">
+                      <Link
+                        to={`../seller-detail/${s.id}`}
+                        className="inline-flex p-1.5 rounded-sm bg-green-500 hover:bg-green-600"
+                      >
+                        <FaEye size={14} />
                       </Link>
                     </td>
                   </tr>
-                );
-              })}
+                ))
+              ) : (
+                <tr className="border-b border-slate-700 text-white">
+                  <td colSpan={6} className="py-4 px-2 text-center">
+                    No pending seller requests found
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
-        <div>
-          <Pagination
-            totalItem={50}
-            currentPage={currentPage}
-            setCurrentPage={setCurrentPage}
-            perPageButton={5}
-            perPageItem={perPageItem}
-          />
-        </div>
+        {totalSeller <= perPageItem ? (
+          ""
+        ) : (
+          <div className="mt-2">
+            <Pagination
+              totalItem={totalSeller}
+              currentPage={currentPage}
+              setCurrentPage={setCurrentPage}
+              perPageButton={5}
+              perPageItem={perPageItem}
+            />
+          </div>
+        )}
       </div>
     </div>
   );
