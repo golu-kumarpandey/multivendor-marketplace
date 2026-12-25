@@ -82,13 +82,26 @@ export default function AccountPending() {
     setStatusLabel("Checking...");
     try {
       const latest = await dispatch(getUserInfo()).unwrap();
-      if (latest?.status === "active") {
+      const normalized = String(latest?.status || "").toLowerCase();
+
+      if (normalized === "active") {
         toast.success("Your seller account is now approved!");
+      } else if (normalized === "deactive") {
+        toast.error("Your seller account has been deactivated.");
+        setStatusLabel("Account deactivated");
       } else {
-        toast("Still pending admin review");
+        toast("Still pending admin review", {
+          icon: "⏳",
+          style: {
+            background: "#FEF3C7",
+            color: "#92400E",
+            border: "1px solid #F59E0B",
+          },
+        });
         setStatusLabel("Checked just now");
       }
     } catch {
+      toast.error("Unable to check account status right now.");
       setStatusLabel("Check failed");
     } finally {
       setIsRefreshing(false);
