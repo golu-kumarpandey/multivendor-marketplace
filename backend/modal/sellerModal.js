@@ -52,7 +52,7 @@ const Seller = db.define(
     },
     status: {
       type: DataTypes.ENUM("pending", "active", "deActive"),
-      defaultValue: "active",
+      defaultValue: "pending",
     },
     payment: {
       type: DataTypes.ENUM("active", "inactive"),
