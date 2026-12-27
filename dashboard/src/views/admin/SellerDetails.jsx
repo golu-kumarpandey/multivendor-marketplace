@@ -1,14 +1,23 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
+import { BeatLoader } from "react-spinners";
+import { toast } from "react-hot-toast";
 import Button from "../../components/Button";
-import { get_seller } from "../../store/reducer/sellerReducer";
+import {
+  clearMessage,
+  get_seller,
+  seller_status_update,
+} from "../../store/reducer/sellerReducer";
 
 const SellerDetails = () => {
   const { sellerId } = useParams();
   const dispatch = useDispatch();
-  const { seller } = useSelector((state) => state.seller);
+  const { seller, loading, successMessage, errorMessage } = useSelector(
+    (state) => state.seller,
+  );
   const [status, setStatus] = useState("");
+  const [syncedStatusKey, setSyncedStatusKey] = useState("");
 
   useEffect(() => {
     if (sellerId) {
@@ -16,9 +25,31 @@ const SellerDetails = () => {
     }
   }, [dispatch, sellerId]);
 
+  useEffect(() => {
+    if (errorMessage) {
+      toast.error(errorMessage);
+      dispatch(clearMessage());
+    }
+    if (successMessage) {
+      toast.success(successMessage);
+      dispatch(clearMessage());
+    }
+  }, [errorMessage, successMessage, dispatch]);
+
+  const currentStatusKey =
+    seller && String(seller.id) === String(sellerId)
+      ? `${seller.id}-${seller.status}`
+      : "";
+
+  if (currentStatusKey && syncedStatusKey !== currentStatusKey) {
+    setSyncedStatusKey(currentStatusKey);
+    setStatus(seller.status === "pending" ? "" : seller.status);
+  }
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log({ sellerId, status });
+    if (!status) return;
+    dispatch(seller_status_update({ sellerId, status }));
   };
 
   return (
@@ -106,9 +137,10 @@ const SellerDetails = () => {
           </select>
           <Button
             type="submit"
-            className="bg-red-500 hover:bg-red-600 text-white px-7 py-2 rounded-sm text-sm"
+            disabled={loading}
+            className="bg-red-500 hover:bg-red-600 text-white px-7 py-2 rounded-sm text-sm disabled:opacity-60"
           >
-            Submit
+            {loading ? <BeatLoader color="#fff" size={8} /> : "Submit"}
           </Button>
         </form>
       </div>

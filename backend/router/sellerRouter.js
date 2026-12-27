@@ -7,6 +7,7 @@ const {
   profile_info_add,
   request_seller_get,
   get_seller,
+  seller_status_update,
 } = require("../controller/dashboard/sellerController");
 const route = express.Router();
 const authMiddleWare = require("../middleware/authMiddleware");
@@ -27,6 +28,12 @@ route.get(
   authMiddleWare,
   requireRole("admin"),
   get_seller,
+);
+route.post(
+  "/seller-status-update",
+  authMiddleWare,
+  requireRole("admin"),
+  seller_status_update,
 );
 
 module.exports = route;

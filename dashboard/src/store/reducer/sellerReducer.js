@@ -63,6 +63,22 @@ export const get_all_sellers = createAsyncThunk(
   },
 );
 
+export const seller_status_update = createAsyncThunk(
+  "seller/seller_status_update",
+  async (info, { rejectWithValue }) => {
+    try {
+      const response = await api.post("/seller-status-update", info);
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.errorMessage ||
+          error.response?.data?.message ||
+          "Something went wrong",
+      );
+    }
+  },
+);
+
 const sellerReducer = createSlice({
   name: "seller",
   initialState: {
@@ -99,6 +115,20 @@ const sellerReducer = createSlice({
         state.totalSeller = action.payload.totalSeller || 0;
       })
       .addCase(get_all_sellers.rejected, (state, action) => {
+        state.errorMessage = action.payload;
+      })
+      .addCase(seller_status_update.pending, (state) => {
+        state.loading = true;
+        state.successMessage = "";
+        state.errorMessage = "";
+      })
+      .addCase(seller_status_update.fulfilled, (state, action) => {
+        state.loading = false;
+        state.seller = action.payload.seller || state.seller;
+        state.successMessage = action.payload.message;
+      })
+      .addCase(seller_status_update.rejected, (state, action) => {
+        state.loading = false;
         state.errorMessage = action.payload;
       });
   },

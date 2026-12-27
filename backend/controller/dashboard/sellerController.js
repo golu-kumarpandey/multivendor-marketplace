@@ -236,6 +236,32 @@ const get_seller = asyncHandler(async (req, res, next) => {
   });
 });
 
+const seller_status_update = asyncHandler(async (req, res, next) => {
+  const { sellerId, status } = req.body;
+
+  if (!sellerId || !["active", "deActive", "pending"].includes(status)) {
+    return next(
+      new AppError("Valid sellerId and status (active/deActive) are required", 400),
+    );
+  }
+
+  const seller = await Seller.findByPk(sellerId, {
+    attributes: { exclude: ["password"] },
+  });
+
+  if (!seller) {
+    return next(new AppError("Seller not found", 404));
+  }
+
+  await seller.update({ status });
+
+  return res.status(200).json({
+    status: true,
+    seller,
+    message: "Seller status updated successfully",
+  });
+});
+
 module.exports = {
   createSeller,
   getSeller,
@@ -245,4 +271,5 @@ module.exports = {
   profile_info_add,
   request_seller_get,
   get_seller,
+  seller_status_update,
 };
