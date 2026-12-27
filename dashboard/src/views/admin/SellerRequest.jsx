@@ -96,7 +96,6 @@ const SellerRequest = () => {
                     <td className="py-1.5 px-2">
                       <Link
                         to={`../seller-detail/${s.id}`}
-                        state={{ hideStatusForm: false }}
                         className="inline-flex p-1.5 rounded-sm bg-green-500 hover:bg-green-600"
                       >
                         <FaEye size={14} />
