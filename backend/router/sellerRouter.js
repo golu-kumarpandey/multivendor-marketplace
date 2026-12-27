@@ -7,7 +7,7 @@ const {
   profile_info_add,
   request_seller_get,
   get_seller,
-} = require("../controller/sellerController");
+} = require("../controller/dashboard/sellerController");
 const route = express.Router();
 const authMiddleWare = require("../middleware/authMiddleware");
 const requireRole = require("../middleware/requireRole");
