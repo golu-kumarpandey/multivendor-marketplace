@@ -1,70 +1,91 @@
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useParams } from "react-router-dom";
 import Button from "../../components/Button";
 import SelectOption from "../../components/SelectOption";
+import { get_seller } from "../../store/reducer/sellerReducer";
 
 const SellerDetails = () => {
+  const { sellerId } = useParams();
+  const dispatch = useDispatch();
+  const { seller } = useSelector((state) => state.seller);
+
+  useEffect(() => {
+    if (sellerId) {
+      dispatch(get_seller(sellerId));
+    }
+  }, [dispatch, sellerId]);
+
   return (
     <div className="py-2 px-3">
       <h1 className="text-black font-bold text-xl mb-2">Seller Details</h1>
-      <div className="py-2 px-3 bg-blue-600">
-        <div className=" rounded-sm mb-2">
-          <div className="flex flex-row gap-5 items-start">
+      <div className="py-2 px-3 bg-blue-600 rounded-sm">
+        <div className="rounded-sm mb-2">
+          <div className="flex flex-col md:flex-row gap-5 items-start">
             <div className="shrink-0">
-              <img
-                className="  h-50 w-50 rounded-sm"
-                src="https://images.unsplash.com/photo-1654110455429-cf322b40a906?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8cHJvZmlsZSUyMGltYWdlfGVufDB8fDB8fHww"
-              />
+              {seller?.image ? (
+                <img
+                  className="h-44 w-44 object-cover rounded-sm"
+                  src={seller.image}
+                  alt={seller.name}
+                />
+              ) : (
+                <div className="h-44 w-44 rounded-sm bg-blue-300 flex items-center justify-center text-sm font-semibold text-slate-800">
+                  Image Not Uploaded
+                </div>
+              )}
             </div>
-            <div className="flex-1">
-              <h2 className="text-white font-bold text-xl">Basic Info</h2>
-              <div className="py-2 px-3 rounded-sm  font-semibold bg-blue-300">
-                <div className="flex items-center gap-1 mb-1">
+            <div className="flex-1 w-full">
+              <h2 className="text-white font-bold text-xl mb-1">Basic Info</h2>
+              <div className="py-2 px-3 rounded-sm font-semibold bg-blue-300 space-y-1 text-sm">
+                <div className="flex items-center gap-1">
                   <span>Name :</span>
-                  <span> Raju kumar </span>
+                  <span>{seller?.name}</span>
                 </div>
-                <div className="flex items-center gap-1 mb-1">
+                <div className="flex items-center gap-1">
                   <span>Email :</span>
-                  <span>Raju@gamil.com</span>
+                  <span>{seller?.email}</span>
                 </div>
-                <div className="flex items-center gap-1 mb-1">
+                <div className="flex items-center gap-1">
                   <span>Role :</span>
-                  <span> Seller</span>
+                  <span className="capitalize">{seller?.role}</span>
                 </div>
-                <div className="flex items-center gap-1 mb-1">
+                <div className="flex items-center gap-1">
                   <span>Status :</span>
-                  <span> Active </span>
+                  <span className="capitalize">{seller?.status}</span>
                 </div>
-                <div className="flex items-center gap-1 mb-1">
+                <div className="flex items-center gap-1">
                   <span>Payment Status :</span>
-                  <span> Active </span>
+                  <span className="capitalize">{seller?.payment}</span>
                 </div>
               </div>
             </div>
 
-            <div className="flex-1 ">
-              <h2 className="text-white font-bold  text-xl">Address</h2>
-              <div className="py-2 px-3 font-semibold rounded-sm bg-blue-300 ">
-                <div className="flex items-center gap-1 mb-1">
+            <div className="flex-1 w-full">
+              <h2 className="text-white font-bold text-xl mb-1">Address</h2>
+              <div className="py-2 px-3 font-semibold rounded-sm bg-blue-300 space-y-1 text-sm">
+                <div className="flex items-center gap-1">
                   <span>Shop name :</span>
-                  <span> Easy shop </span>
+                  <span>{seller?.shopInfo?.shopName || "—"}</span>
                 </div>
-                <div className="flex items-center gap-1 mb-1">
+                <div className="flex items-center gap-1">
                   <span>Division :</span>
-                  <span>Dhaka</span>
+                  <span>{seller?.shopInfo?.division || "—"}</span>
                 </div>
-                <div className="flex items-center gap-1 mb-1">
+                <div className="flex items-center gap-1">
                   <span>District :</span>
-                  <span> Dhaka</span>
+                  <span>{seller?.shopInfo?.district || "—"}</span>
                 </div>
-                <div className="flex items-center gap-1 mb-1">
-                  <span>State :</span>
-                  <span> Dhaka</span>
+                <div className="flex items-center gap-1">
+                  <span>Sub District :</span>
+                  <span>{seller?.shopInfo?.sub_district || "—"}</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
         <div className="flex flex-row gap-3 items-center">
-          <SelectOption listValue={["Active", "InActive"]} />
+          <SelectOption listValue={["Active", "DeActive"]} />
           <Button>Submit</Button>
         </div>
       </div>

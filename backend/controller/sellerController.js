@@ -195,6 +195,23 @@ const request_seller_get = asyncHandler(async (req, res) => {
   });
 });
 
+const get_seller = asyncHandler(async (req, res, next) => {
+  const { sellerId } = req.params;
+
+  const seller = await Seller.findByPk(sellerId, {
+    attributes: { exclude: ["password"] },
+  });
+
+  if (!seller) {
+    return next(new AppError("Seller not found", 404));
+  }
+
+  return res.status(200).json({
+    status: true,
+    seller,
+  });
+});
+
 module.exports = {
   createSeller,
   getSeller,
@@ -203,4 +220,5 @@ module.exports = {
   profile_image_upload,
   profile_info_add,
   request_seller_get,
+  get_seller,
 };

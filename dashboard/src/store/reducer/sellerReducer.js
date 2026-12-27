@@ -24,6 +24,22 @@ export const get_seller_request = createAsyncThunk(
   },
 );
 
+export const get_seller = createAsyncThunk(
+  "seller/get_seller",
+  async (sellerId, { rejectWithValue }) => {
+    try {
+      const response = await api.get(`/get-seller/${sellerId}`);
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.errorMessage ||
+          error.response?.data?.message ||
+          "Something went wrong",
+      );
+    }
+  },
+);
+
 const sellerReducer = createSlice({
   name: "seller",
   initialState: {
@@ -31,6 +47,7 @@ const sellerReducer = createSlice({
     errorMessage: "",
     loading: false,
     sellers: [],
+    seller: "",
     totalSeller: 0,
   },
   reducers: {
@@ -46,6 +63,12 @@ const sellerReducer = createSlice({
         state.totalSeller = action.payload.totalSeller || 0;
       })
       .addCase(get_seller_request.rejected, (state, action) => {
+        state.errorMessage = action.payload;
+      })
+      .addCase(get_seller.fulfilled, (state, action) => {
+        state.seller = action.payload.seller || "";
+      })
+      .addCase(get_seller.rejected, (state, action) => {
         state.errorMessage = action.payload;
       });
   },

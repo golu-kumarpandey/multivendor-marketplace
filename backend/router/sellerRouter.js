@@ -6,6 +6,7 @@ const {
   profile_image_upload,
   profile_info_add,
   request_seller_get,
+  get_seller,
 } = require("../controller/sellerController");
 const route = express.Router();
 const authMiddleWare = require("../middleware/authMiddleware");
@@ -20,6 +21,12 @@ route.get(
   authMiddleWare,
   requireRole("admin"),
   request_seller_get,
+);
+route.get(
+  "/get-seller/:sellerId",
+  authMiddleWare,
+  requireRole("admin"),
+  get_seller,
 );
 
 module.exports = route;
