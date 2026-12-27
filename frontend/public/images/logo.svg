@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 42" width="210" height="42">
+  <g fill="#0F172A">
+    <!-- Stylized slanted E mark -->
+    <path d="M12 6 L40 6 L37 12.5 L17.5 12.5 L15.5 18 L34 18 L31 24 L13 24 L10.5 30 L32 30 L29 36 L2 36 Z"/>
+    <path d="M22 1 L44 1 L42.2 4.5 L20.2 4.5 Z" fill="#1D4ED8"/>
+  </g>
+  <text x="48" y="31" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="800" letter-spacing="0.5" fill="#0F172A">EASY SHOP</text>
+</svg>
