@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 import { BeatLoader } from "react-spinners";
 import { toast } from "react-hot-toast";
 import Button from "../../components/Button";
@@ -12,12 +12,17 @@ import {
 
 const SellerDetails = () => {
   const { sellerId } = useParams();
+  const location = useLocation();
   const dispatch = useDispatch();
   const { seller, loading, successMessage, errorMessage } = useSelector(
     (state) => state.seller,
   );
   const [status, setStatus] = useState("");
   const [syncedStatusKey, setSyncedStatusKey] = useState("");
+
+  const showStatusForm =
+    location.state?.hideStatusForm === false ||
+    (!location.state?.hideStatusForm && seller?.status !== "active");
 
   useEffect(() => {
     if (sellerId) {
@@ -121,28 +126,30 @@ const SellerDetails = () => {
           </div>
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          className="flex flex-row gap-3 items-center"
-        >
-          <select
-            value={status}
-            onChange={(e) => setStatus(e.target.value)}
-            required
-            className="px-4 py-2 focus:border-indigo-200 outline-none bg-blue-500 border border-slate-300 rounded-sm text-white text-sm"
+        {showStatusForm && (
+          <form
+            onSubmit={handleSubmit}
+            className="flex flex-row gap-3 items-center"
           >
-            <option value="">--Select Status--</option>
-            <option value="active">Active</option>
-            <option value="deActive">Deactive</option>
-          </select>
-          <Button
-            type="submit"
-            disabled={loading}
-            className="bg-red-500 hover:bg-red-600 text-white px-7 py-2 rounded-sm text-sm disabled:opacity-60"
-          >
-            {loading ? <BeatLoader color="#fff" size={8} /> : "Submit"}
-          </Button>
-        </form>
+            <select
+              value={status}
+              onChange={(e) => setStatus(e.target.value)}
+              required
+              className="px-4 py-2 focus:border-indigo-200 outline-none bg-blue-500 border border-slate-300 rounded-sm text-white text-sm"
+            >
+              <option value="">--Select Status--</option>
+              <option value="active">Active</option>
+              <option value="deActive">Deactive</option>
+            </select>
+            <Button
+              type="submit"
+              disabled={loading}
+              className="bg-red-500 hover:bg-red-600 text-white px-7 py-2 rounded-sm text-sm disabled:opacity-60"
+            >
+              {loading ? <BeatLoader color="#fff" size={8} /> : "Submit"}
+            </Button>
+          </form>
+        )}
       </div>
     </div>
   );

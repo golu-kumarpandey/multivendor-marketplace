@@ -96,6 +96,7 @@ const SellerRequest = () => {
                     <td className="py-1.5 px-2">
                       <Link
                         to={`../seller-detail/${s.id}`}
+                        state={{ hideStatusForm: false }}
                         className="inline-flex p-1.5 rounded-sm bg-green-500 hover:bg-green-600"
                       >
                         <FaEye size={14} />
@@ -106,7 +107,7 @@ const SellerRequest = () => {
               ) : (
                 <tr className="border-b border-slate-700 text-white">
                   <td colSpan={6} className="py-4 px-2 text-center">
-                    No pending seller requests found
+                    No pending or deactivated sellers found
                   </td>
                 </tr>
               )}

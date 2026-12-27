@@ -59,7 +59,7 @@ const getSeller = asyncHandler(async (req, res) => {
   const parsedPerPage = Math.max(parseInt(perPage, 10) || 5, 1);
   const skipPage = parsedPerPage * (parsedPage - 1);
 
-  const where = {};
+  const where = { status: "active" };
   if (searchValue && String(searchValue).trim()) {
     const query = `%${String(searchValue).trim()}%`;
     where[Op.or] = [
@@ -195,7 +195,7 @@ const request_seller_get = asyncHandler(async (req, res) => {
   const parsedPerPage = Math.max(parseInt(perPage, 10) || 5, 1);
   const skipPage = parsedPerPage * (parsedPage - 1);
 
-  const where = { status: "pending" };
+  const where = { status: { [Op.in]: ["pending", "deActive"] } };
   if (searchValue && String(searchValue).trim()) {
     const query = `%${String(searchValue).trim()}%`;
     where[Op.or] = [
