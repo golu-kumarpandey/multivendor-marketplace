@@ -14,6 +14,7 @@ import {
 const Header = () => {
   const user = true;
   const [showLang, setShowLang] = useState(false);
+  const [language, setLanguage] = useState("English");
 
   return (
     <div className="w-full bg-white">
@@ -56,26 +57,41 @@ const Header = () => {
               </div>
 
               <div
-                className="flex group cursor-pointer text-slate-800 text-sm justify-center items-center gap-1 relative after:h-[18px] after:w-[1px] after:bg-[#afafaf] after:-right-[16px] after:absolute before:absolute before:h-[18px] before:bg-[#afafaf] before:w-[1px] before:-left-[20px]"
+                className="flex cursor-pointer text-slate-800 text-sm justify-center items-center gap-1 relative after:h-[18px] after:w-[1px] after:bg-[#afafaf] after:-right-[16px] after:absolute before:absolute before:h-[18px] before:bg-[#afafaf] before:w-[1px] before:-left-[20px] select-none"
                 onClick={() => setShowLang((prev) => !prev)}
               >
                 <img
                   src="/images/language.svg"
-                  alt="Language"
+                  alt={language}
                   className="w-6 h-4 rounded-[2px] object-cover"
                 />
-                <span>
+                <span
+                  className={`transition-transform duration-200 ${
+                    showLang ? "rotate-180" : "rotate-0"
+                  }`}
+                >
                   <IoMdArrowDropdown size={16} />
                 </span>
 
-                <ul
-                  className={`absolute top-12 right-0 rounded-sm bg-black text-white w-[100px] p-2 flex flex-col gap-2 z-50 text-xs shadow-md transition-all duration-200 group-hover:visible group-hover:opacity-100 group-hover:top-7 ${
-                    showLang ? "visible opacity-100 top-7" : "invisible opacity-0"
-                  }`}
-                >
-                  <li className="hover:text-blue-300 cursor-pointer">Hindi</li>
-                  <li className="hover:text-blue-300 cursor-pointer">English</li>
-                </ul>
+                {showLang && (
+                  <ul className="absolute top-8 right-0 rounded-sm bg-black text-white w-[100px] p-2 flex flex-col gap-2 z-50 text-xs shadow-md">
+                    {["Hindi", "English"].map((lang) => (
+                      <li
+                        key={lang}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setLanguage(lang);
+                          setShowLang(false);
+                        }}
+                        className={`hover:text-blue-300 cursor-pointer ${
+                          language === lang ? "text-blue-400 font-semibold" : ""
+                        }`}
+                      >
+                        {lang}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
 
               {user ? (
