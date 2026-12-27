@@ -18,7 +18,7 @@ const Header = () => {
   return (
     <div className="w-full bg-white">
       {/* Header Top Bar */}
-      <div className="header-top bg-[#caddff] hidden md:block">
+      <div className="header-top bg-[#caddff] md-lg:hidden">
         <div className="w-[85%] lg:w-[90%] mx-auto">
           <div className="flex w-full justify-between items-center h-[50px] text-slate-600 text-sm">
             {/* Left: Email & Phone */}
@@ -68,12 +68,14 @@ const Header = () => {
                   <IoMdArrowDropdown size={16} />
                 </span>
 
-                {showLang && (
-                  <ul className="absolute top-8 right-0 rounded-sm bg-black text-white w-[100px] p-2 flex flex-col gap-2 z-50 text-xs shadow-md">
-                    <li className="hover:text-blue-300 cursor-pointer">Hindi</li>
-                    <li className="hover:text-blue-300 cursor-pointer">English</li>
-                  </ul>
-                )}
+                <ul
+                  className={`absolute top-12 right-0 rounded-sm bg-black text-white w-[100px] p-2 flex flex-col gap-2 z-50 text-xs shadow-md transition-all duration-200 group-hover:visible group-hover:opacity-100 group-hover:top-7 ${
+                    showLang ? "visible opacity-100 top-7" : "invisible opacity-0"
+                  }`}
+                >
+                  <li className="hover:text-blue-300 cursor-pointer">Hindi</li>
+                  <li className="hover:text-blue-300 cursor-pointer">English</li>
+                </ul>
               </div>
 
               {user ? (

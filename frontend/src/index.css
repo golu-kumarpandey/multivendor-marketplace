@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+@custom-variant xl-max (@media (max-width: 1200px));
+@custom-variant lg-max (@media (max-width: 1080px));
+@custom-variant md-lg (@media (max-width: 991px));
+@custom-variant md-max (@media (max-width: 768px));
+@custom-variant sm-max (@media (max-width: 576px));
+@custom-variant xs-max (@media (max-width: 480px));
+@custom-variant 2xs-max (@media (max-width: 340px));
