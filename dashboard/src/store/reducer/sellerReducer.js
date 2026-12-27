@@ -40,6 +40,29 @@ export const get_seller = createAsyncThunk(
   },
 );
 
+export const get_all_sellers = createAsyncThunk(
+  "seller/get_all_sellers",
+  async (
+    { perPage = "", page = "", searchValue = "" } = {},
+    { rejectWithValue },
+  ) => {
+    try {
+      const response = await api.get(
+        `/get-seller?page=${page}&searchValue=${encodeURIComponent(
+          searchValue,
+        )}&perPage=${perPage}`,
+      );
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.errorMessage ||
+          error.response?.data?.message ||
+          "Something went wrong",
+      );
+    }
+  },
+);
+
 const sellerReducer = createSlice({
   name: "seller",
   initialState: {
@@ -69,6 +92,13 @@ const sellerReducer = createSlice({
         state.seller = action.payload.seller || "";
       })
       .addCase(get_seller.rejected, (state, action) => {
+        state.errorMessage = action.payload;
+      })
+      .addCase(get_all_sellers.fulfilled, (state, action) => {
+        state.sellers = action.payload.sellers || [];
+        state.totalSeller = action.payload.totalSeller || 0;
+      })
+      .addCase(get_all_sellers.rejected, (state, action) => {
         state.errorMessage = action.payload;
       });
   },
