@@ -1,18 +1,14 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import Button from "../../components/Button";
-import SelectOption from "../../components/SelectOption";
-import {
-  get_all_sellers,
-  get_seller,
-} from "../../store/reducer/sellerReducer";
+import { get_seller } from "../../store/reducer/sellerReducer";
 
 const SellerDetails = () => {
   const { sellerId } = useParams();
   const dispatch = useDispatch();
-  const navigate = useNavigate();
-  const { seller, sellers } = useSelector((state) => state.seller);
+  const { seller } = useSelector((state) => state.seller);
+  const [status, setStatus] = useState("");
 
   useEffect(() => {
     if (sellerId) {
@@ -20,26 +16,16 @@ const SellerDetails = () => {
     }
   }, [dispatch, sellerId]);
 
-  useEffect(() => {
-    if (sellers.length === 0) {
-      dispatch(get_all_sellers({ perPage: 100, page: 1, searchValue: "" }));
-    }
-  }, [dispatch, sellers.length]);
-
-  const currentIndex = sellers.findIndex(
-    (s) => String(s.id) === String(sellerId),
-  );
-  const prevSeller = currentIndex > 0 ? sellers[currentIndex - 1] : null;
-  const nextSeller =
-    currentIndex !== -1 && currentIndex < sellers.length - 1
-      ? sellers[currentIndex + 1]
-      : null;
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log({ sellerId, status });
+  };
 
   return (
     <div className="py-2 px-3">
       <h1 className="text-black font-bold text-xl mb-2">Seller Details</h1>
-      <div className="py-2 px-3 bg-blue-600 rounded-sm">
-        <div className="rounded-sm mb-2">
+      <div className="py-3 px-4 bg-blue-600 rounded-sm">
+        <div className="rounded-sm mb-3">
           <div className="flex flex-col md:flex-row gap-5 items-start">
             <div className="shrink-0">
               {seller?.image ? (
@@ -103,36 +89,28 @@ const SellerDetails = () => {
             </div>
           </div>
         </div>
-        <div className="flex flex-wrap justify-between items-center gap-3">
-          <div className="flex flex-row gap-3 items-center">
-            <SelectOption listValue={["Active", "DeActive"]} />
-            <Button>Submit</Button>
-          </div>
 
-          {sellers.length > 1 && currentIndex !== -1 && (
-            <div className="flex items-center gap-2 text-sm text-white">
-              <button
-                type="button"
-                disabled={!prevSeller}
-                onClick={() => navigate(`../seller-detail/${prevSeller.id}`)}
-                className="px-3 py-1.5 rounded-sm bg-slate-800 hover:bg-slate-900 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
-              >
-                Prev
-              </button>
-              <span className="font-medium">
-                {currentIndex + 1} / {sellers.length}
-              </span>
-              <button
-                type="button"
-                disabled={!nextSeller}
-                onClick={() => navigate(`../seller-detail/${nextSeller.id}`)}
-                className="px-3 py-1.5 rounded-sm bg-slate-800 hover:bg-slate-900 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
-              >
-                Next
-              </button>
-            </div>
-          )}
-        </div>
+        <form
+          onSubmit={handleSubmit}
+          className="flex flex-row gap-3 items-center"
+        >
+          <select
+            value={status}
+            onChange={(e) => setStatus(e.target.value)}
+            required
+            className="px-4 py-2 focus:border-indigo-200 outline-none bg-blue-500 border border-slate-300 rounded-sm text-white text-sm"
+          >
+            <option value="">--Select Status--</option>
+            <option value="active">Active</option>
+            <option value="deActive">Deactive</option>
+          </select>
+          <Button
+            type="submit"
+            className="bg-red-500 hover:bg-red-600 text-white px-7 py-2 rounded-sm text-sm"
+          >
+            Submit
+          </Button>
+        </form>
       </div>
     </div>
   );
