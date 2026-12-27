@@ -73,7 +73,7 @@ function App() {
           <Route path="payment-request" element={<PaymentRequest />} />
           <Route path="deactive-seller" element={<DeactiveSeller />} />
           <Route path="seller-request" element={<SellerRequest />} />
-          <Route path="seller-detail" element={<SellerDetails />} />
+          <Route path="seller-detail/:sellerId" element={<SellerDetails />} />
           <Route path="live-chat" element={<LiveChat />} />
           <Route path="order-details" element={<OrderDetailsPage />} />
         </Route>
